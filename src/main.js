@@ -1,5 +1,3 @@
-import './style.css';
-
 const DB_NAME = 'ar-marker-local';
 const DB_VERSION = 1;
 const STORE_NAME = 'projects';
