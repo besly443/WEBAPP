@@ -1,5 +1,6 @@
 
-name: Deploy AR Marker to GitHub Pages
+name: deploy-ar-marker.yml
+ نسخ اسم الملف
 
 on:
   push:
