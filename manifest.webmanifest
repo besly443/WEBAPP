@@ -4,7 +4,7 @@
   "description": "استوديو تجارب الواقع المعزز باستخدام تتبع الصور",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#080d1b",
