@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: ar-marker-pages-deploy
   cancel-in-progress: true
 
 jobs:
