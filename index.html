@@ -1,16 +1,134 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f172a"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png"><title>ماركر AR</title></head><body>
-<main id="home" class="card">
-<h1>ماركر AR</h1>
-<div id="list"></div>
-<section>
-<h2>مشروع جديد</h2>
-<input id="name" placeholder="اسم المشروع">
-<label>الماركر: صورة أو لقطة شاشة<input id="marker" type="file" accept="image/*"></label>
-<label>المحتوى: فيديو أو صورة<input id="content" type="file" accept="video/*,image/*"></label>
-<button id="create">إنشاء</button>
-<p id="status" role="status"></p>
-</section>
-</main>
-<nav id="controls" hidden><button id="sound">الصوت</button><button id="exit">رجوع</button></nav>
-<script type="module" src="/src/main.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080d1b" />
+    <meta name="description" content="أنشئ تجارب واقع معزز من صورك، واحفظ مشاريعك على جهازك." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <title>ماركر AR</title>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">M</div>
+          <div>
+            <h1>ماركر AR</h1>
+            <p>استوديو التجارب التفاعلية</p>
+          </div>
+        </div>
+        <div class="local-pill">حفظ محلي على الجهاز</div>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">IMAGE TRACKING STUDIO</p>
+        <h2>حوّل صورك إلى تجارب واقع معزز</h2>
+        <p class="hero-copy">ارفع صورة لتكون ماركراً، واربطها بصورة أو فيديو. يتعرّف التطبيق على الماركر بالكاميرا ويعرض المحتوى فوقه، مع حفظ مشاريعك داخل جهازك فقط.</p>
+      </section>
+
+      <main class="content-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>إنشاء مشروع جديد</h2>
+              <p>اختر صورة الماركر ثم المحتوى الذي تريد عرضه.</p>
+            </div>
+            <span class="step-number">01</span>
+          </div>
+
+          <form id="project-form">
+            <label class="field">
+              <span class="field-label">اسم المشروع</span>
+              <input id="project-name" class="text-input" type="text" maxlength="60" placeholder="مثال: بطاقة الترحيب" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">صورة الماركر</span>
+              <span class="file-picker">
+                <span class="file-picker-main">
+                  <span class="file-icon" aria-hidden="true">▧</span>
+                  <span class="file-text">
+                    <strong>اختر صورة واضحة</strong>
+                    <small id="marker-name">لم يتم اختيار صورة</small>
+                  </span>
+                </span>
+                <span class="file-action">اختيار صورة</span>
+                <input id="marker-file" type="file" accept="image/*" required />
+              </span>
+            </label>
+
+            <label class="field">
+              <span class="field-label">المحتوى المرتبط</span>
+              <span class="file-picker">
+                <span class="file-picker-main">
+                  <span class="file-icon" aria-hidden="true">▶</span>
+                  <span class="file-text">
+                    <strong>صورة أو فيديو</strong>
+                    <small id="content-name">لم يتم اختيار محتوى</small>
+                  </span>
+                </span>
+                <span class="file-action">اختيار ملف</span>
+                <input id="content-file" type="file" accept="image/*,video/*" required />
+              </span>
+            </label>
+
+            <div id="compile-progress-wrap" class="progress-wrap" hidden>
+              <div class="progress-label">
+                <span>تحليل الصورة</span>
+                <span id="compile-progress-label">0%</span>
+              </div>
+              <progress id="compile-progress" max="100" value="0"></progress>
+            </div>
+
+            <button id="create-project" class="button button-primary create-button" type="submit">إنشاء المشروع</button>
+            <p id="form-message" class="form-message" role="status" aria-live="polite">مشاريعك لا تُرفع إلى خادم؛ تُحفظ داخل هذا الجهاز.</p>
+          </form>
+        </section>
+
+        <section class="panel projects-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>مشاريعي</h2>
+              <p>افتح مشروعاً لتشغيل الكاميرا والتعرّف على الماركر.</p>
+            </div>
+            <span class="step-number">02</span>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <div>
+              <div class="empty-icon" aria-hidden="true">◎</div>
+              <h3>لا توجد مشاريع بعد</h3>
+              <p>أنشئ مشروعك الأول من اللوحة المجاورة. سيظهر هنا بعد اكتمال تحليل الماركر.</p>
+            </div>
+          </div>
+          <div id="projects-list" class="project-list"></div>
+        </section>
+      </main>
+
+      <p class="footer-note">تحتاج الكاميرا إلى إذن منك. امسح بيانات المتصفح أو احذف المشروع لإزالته من هذا الجهاز.</p>
+    </div>
+
+    <section id="ar-overlay" class="ar-overlay" hidden aria-label="عارض الواقع المعزز">
+      <div id="ar-scene-host" class="ar-scene-host"></div>
+      <div class="ar-topbar">
+        <div class="ar-title-wrap">
+          <strong id="ar-title">تجربة AR</strong>
+          <span>وجّه الكاميرا نحو صورة الماركر</span>
+        </div>
+        <div class="ar-actions">
+          <button id="sound-toggle" class="button" type="button" hidden>تشغيل الصوت</button>
+          <button id="close-ar" class="button" type="button">إغلاق</button>
+        </div>
+      </div>
+      <div id="ar-status" class="ar-status" role="status" aria-live="polite">جارٍ التحضير…</div>
+    </section>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
